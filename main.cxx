@@ -58,6 +58,10 @@ int main(void) {
     cout << "Total born in March: " << count << "\n\n";
 
     // Sort alphabetically by last name (then first) using operator<
+    // Internally calls operator<
+    // lhs < rhs:
+    //  if true then keep lhs before rhs
+    //  if false then swap them if needed
     std::sort(records.begin(), records.end());
 
     // Show a small preview after sorting last names
@@ -68,16 +72,34 @@ int main(void) {
 
     //binary_search for "Lily Liu"
     Record target("Lily", "Liu");
+    // Because sorted, it can be used for binary search:
+    // 1. Middle check
+    //  Compare target vs records[mid] using operator<
+    // 2. Comparison result
+    //   If target == records[mid], found it → return true.
+    //   If target < records[mid], search the left half.
+    //   If target > records[mid], search the right half.
+    // 3. Repeat
+    //   It keeps halving the range until either it finds the element or the search range becomes empty.
     bool exists = std::binary_search(records.begin(), records.end(), target);
     cout << "Lily Liu existence: " << (exists ? "yes" : "no") << "\n\n";
 
     // Sort by BMI (ascending) using a functor
-    std::sort(records.begin(), records.end(), CompareByBMI{});
+    // Put a before b if their BMI is smaller
+    std::sort(records.begin(), records.end(), CompareByBMI());
 
     cout << "Lowest 10 BMI:\n";
     for (size_t i = 0; i < std::min<size_t>(10, records.size()); ++i) {
         cout << records[i] << "  BMI=" << records[i].getBMI() << "\n";
     }
+
+    // Lower bound:
+    // Returns an iterator to the first element that is greater than or equal to the target.
+    // gives the start of a block of equal values.
+
+    // Upper bound:
+    // Returns an iterator to the first element that is strictly greater than the target.
+    // gives the end of that block.
 
     return EXIT_SUCCESS;
 }

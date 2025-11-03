@@ -43,6 +43,11 @@ namespace csen79 {
         return first < rh.first;
     }
 
-
+    // e.g.
+    // 'a' (97) vs. 'b' (98), since 97 < 98, "apple" < "banana"//
+    //
+    // If one string is a prefix of another, shorter string comes first
+    // "car" < "carb" = true
+    // "car" > "ca" = true
 
 }
